@@ -23,7 +23,7 @@ function handle(m){
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderHost(){
  $("count").textContent=players.length;
- const now=Date.now();let left=endsAt?Math.max(0,Math.ceil((endsAt-now)/1000)):60;
+ const now=Date.now();let left=endsAt?Math.max(0,Math.ceil((endsAt-now)/1000)):30;
  $("timer").textContent=`${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`;
  $("raceStatus").textContent=startedAt?"ГОНКА ИДЁТ":"Ожидание старта";
  const sorted=[...players].sort((a,b)=>b.progress-a.progress);
