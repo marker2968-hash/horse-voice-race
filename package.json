@@ -1,0 +1,13 @@
+{
+  "name": "horse-voice-race",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time voice-controlled horse race party game prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
