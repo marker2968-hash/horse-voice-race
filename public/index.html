@@ -1,38 +1,130 @@
+
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Horse Voice Race — голосовые скачки</title><link rel="stylesheet" href="/style.css"></head>
-<body><main id="app">
-<header><div class="brand">🐎 <span>HORSE VOICE RACE</span></div><div class="pill">ОНЛАЙН · ДО 300 ИГРОКОВ</div></header>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <title>HORSE CHAMPIONSHIP — Голосовые скачки</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="app">
+
+<header>
+  <div class="brand">♛ <span>HORSE CHAMPIONSHIP</span></div>
+  <div class="pill">LIVE · ДО 300 УЧАСТНИКОВ</div>
+</header>
+
 <section id="home" class="panel">
-  <div class="eyebrow">КОРПОРАТИВНАЯ АРКАДА</div><h1>Кто докричится<br><em>до финиша?</em></h1>
-  <p class="lead">Выберите экран ведущего или подключитесь как участник. Для микрофона нужен HTTPS.</p>
-  <div class="choices"><button class="primary" id="hostBtn">🖥 Экран ведущего</button><button class="secondary" id="playerBtn">📱 Я участник</button></div>
-  <div class="small">Демо-версия · один раунд 60 секунд · индивидуальная гонка</div>
+  <div class="eyebrow">THE GRAND CORPORATE CHAMPIONSHIP</div>
+  <h1>Время<br><em>большой гонки.</em></h1>
+  <p class="lead">
+    Добро пожаловать на чемпионат голосовых скачек.
+    Выведите свою лошадь к победе!
+  </p>
+  <div class="choices">
+    <button class="primary" id="hostBtn">♛ ЭКРАН ЧЕМПИОНАТА</button>
+    <button class="secondary" id="playerBtn">ВСТУПИТЬ В ГОНКУ</button>
+  </div>
+  <div class="small">INDIVIDUAL RACE · 30 SECONDS · UP TO 300 RIDERS</div>
 </section>
+
 <section id="hostSetup" class="panel hidden">
-  <div class="eyebrow">ПАНЕЛЬ ВЕДУЩЕГО</div><h2>Создать экран гонки</h2>
-  <label>Код комнаты <input id="hostCode" value="HORSE60" maxlength="8"></label>
-  <button class="primary" id="createHost">Открыть главный экран</button>
+  <div class="eyebrow">CHAMPIONSHIP CONTROL</div>
+  <h2>Панель организатора</h2>
+  <label>
+    Код комнаты
+    <input id="hostCode" value="HORSE60" maxlength="8">
+  </label>
+  <button class="primary" id="createHost">ОТКРЫТЬ АРЕНУ</button>
 </section>
+
 <section id="playerSetup" class="panel hidden">
-  <div class="eyebrow">ПОДКЛЮЧЕНИЕ УЧАСТНИКА</div><h2>Войти в скачки</h2>
-  <label>Код комнаты <input id="playerCode" value="HORSE60" maxlength="8"></label>
-  <label>Твоё имя <input id="playerName" placeholder="Например, Алексей" maxlength="24"></label>
-  <button class="primary" id="joinBtn">Подключиться</button>
+  <div class="eyebrow">RIDER REGISTRATION</div>
+  <h2>Регистрация участника</h2>
+  <label>
+    Код чемпионата
+    <input id="playerCode" value="HORSE60" maxlength="8">
+  </label>
+  <label>
+    Имя участника
+    <input id="playerName" placeholder="Введите своё имя" maxlength="24">
+  </label>
+  <button class="primary" id="joinBtn">ПОДТВЕРДИТЬ УЧАСТИЕ</button>
 </section>
+
 <section id="hostView" class="hidden">
-  <div class="raceTop"><div><div class="eyebrow">ГЛАВНЫЙ ЭКРАН · КОМНАТА <b id="roomLabel"></b></div><h2>Голосом — к победе!</h2></div><div class="timer" id="timer">01:00</div></div>
-  <div class="hostActions"><div class="joinHint">📱 Сканируйте QR-код или откройте сайт на телефоне. Код: <b id="roomCodeBig">HORSE60</b><div id="qr"></div></div><button id="startBtn" class="primary">🏁 СТАРТ · 60 СЕК</button><button id="resetBtn" class="secondary">Сбросить</button></div>
-  <div class="stats"><span>Участники <b id="count">0</b> / 300</span><span id="raceStatus">Ожидание старта</span></div>
+
+  <div class="raceTop">
+    <div>
+      <div class="eyebrow">LIVE CHAMPIONSHIP · <b id="roomLabel"></b></div>
+      <h2>Гонка чемпионов</h2>
+    </div>
+    <div class="timer" id="timer">00:30</div>
+  </div>
+
+  <div class="hostActions">
+    <div class="joinHint">
+      <div class="eyebrow">ПРИСОЕДИНЯЙТЕСЬ К ЧЕМПИОНАТУ</div>
+      📱 Отсканируйте QR-код или откройте сайт на телефоне.
+      Код комнаты: <b id="roomCodeBig">HORSE60</b>
+      <div id="qr"></div>
+    </div>
+    <button id="startBtn" class="primary">🏁 СТАРТ · 30 СЕК</button>
+    <button id="resetBtn" class="secondary">НОВАЯ ГОНКА</button>
+  </div>
+
+  <div class="stats">
+    <span>Участники <b id="count">0</b> / 300</span>
+    <span id="raceStatus">Арена готова к старту</span>
+  </div>
+
   <div id="lanes" class="lanes"></div>
   <div id="winner" class="winner hidden"></div>
 </section>
+
 <section id="playerView" class="panel hidden">
-  <div class="eyebrow">ТЫ НА СТАРТЕ · <span id="playerRoom"></span></div><h2>Готовься, <span id="playerHello">наездник</span>!</h2>
-  <div class="horseBadge">🐎</div><div class="meter"><div id="meterFill"></div></div><div class="meterCaption" id="meterText">Микрофон ещё не включён</div>
-  <button id="micBtn" class="primary huge">🎤 ВКЛЮЧИТЬ МИКРОФОН</button>
-  <div class="playerProgress"><div><span>Твой прогресс</span><b id="myProgress">0%</b></div><div class="track"><div id="myFill"></div></div></div>
-  <p class="tip">Кричи, пой или громко говори в микрофон, чтобы твоя лошадка скакала быстрее. Не закрывай эту страницу.</p>
-  <div id="playerStatus" class="status">Ожидаем старта ведущего…</div>
+  <div class="eyebrow">OFFICIAL RIDER · <span id="playerRoom"></span></div>
+  <h2>Твоя гонка начинается!</h2>
+  <h2><span id="playerHello">наездник</span></h2>
+
+  <div class="horseBadge">🏇</div>
+
+  <div class="meter">
+    <div id="meterFill"></div>
+  </div>
+  <div class="meterCaption" id="meterText">
+    Микрофон ещё не включён
+  </div>
+
+  <button id="micBtn" class="primary huge">
+    🎤 ВКЛЮЧИТЬ МИКРОФОН
+  </button>
+
+  <div class="playerProgress">
+    <div>
+      <span>ТВОЯ ДИСТАНЦИЯ</span>
+      <b id="myProgress">0%</b>
+    </div>
+    <div class="track">
+      <div id="myFill"></div>
+    </div>
+  </div>
+
+  <p class="tip">
+    Кричи, пой или громко говори в микрофон.
+    Чем активнее голос, тем быстрее скачет твоя лошадь!
+  </p>
+
+  <div id="playerStatus" class="status">
+    Ожидаем сигнала стартового судьи…
+  </div>
 </section>
-</main><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="/app.js"></script></body></html>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
