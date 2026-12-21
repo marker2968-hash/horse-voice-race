@@ -78,10 +78,10 @@ wss.on("connection", ws => {
     if (msg.type === "start" && ws.role === "host") {
       const room = rooms.get(ws.roomCode);
       if (!room || room.startedAt) return;
-      room.startedAt = Date.now(); room.endsAt = room.startedAt + 60000;
+      room.startedAt = Date.now(); room.endsAt = room.startedAt + 30000;
       for (const p of room.players.values()) { p.progress = 0; p.finished = false; }
       for (const client of wss.clients) if (client.roomCode === ws.roomCode) send(client, { type:"start", startedAt:room.startedAt, endsAt:room.endsAt });
-      room.timer = setTimeout(() => finish(ws.roomCode), 60000);
+      room.timer = setTimeout(() => finish(ws.roomCode), 30000);
       broadcast(ws.roomCode);
     }
     if (msg.type === "reset" && ws.role === "host") {
